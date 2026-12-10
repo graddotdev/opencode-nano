@@ -1,0 +1,34 @@
+{
+  "enabled": true,
+  "debug": false,
+  "defaults": {
+    "preset": "balanced",
+    "agents": ["build", "plan"],
+    "tools": {
+      "compress": {
+        "known": true,
+        "unknown": true,
+        "params": true
+      }
+    },
+    "system": {
+      "project": true,
+      "skills": "auto",
+      "singleMessage": true
+    }
+  },
+  "models": {
+    "ollama/*": "minimal",
+    "anthropic/*": false,
+    "ollama/qwen*": {
+      "preset": "compact",
+      "agents": ["build"],
+      "tools": {
+        "drop": ["shell"]
+      },
+      "system": {
+        "skills": false
+      }
+    }
+  }
+}

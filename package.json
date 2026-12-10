@@ -1,0 +1,54 @@
+{
+  "name": "opencode-nano",
+  "version": "1.0.0",
+  "description": "Slim system prompts, compressed tool schemas, and per-model tool filtering for OpenCode V2",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "llm",
+    "local-llm",
+    "prompt",
+    "tokens"
+  ],
+  "license": "MIT",
+  "author": "Alex Grad <git@grad.dev> (https://grad.dev)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/graddotdev/opencode-nano.git"
+  },
+  "homepage": "https://github.com/graddotdev/opencode-nano#readme",
+  "bugs": {
+    "url": "https://github.com/graddotdev/opencode-nano/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "opencode-nano.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "prepublishOnly": "bun run clean && bun run typecheck && bun test && bun run build"
+  },
+  "peerDependencies": {
+    "@opencode/plugin": ">=2.4.0 <3.0.0"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.4.6",
+    "@types/node": "24.10.1",
+    "effect": "4.1.0",
+    "typescript": "5.9.3"
+  }
+}
